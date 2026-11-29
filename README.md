@@ -76,8 +76,7 @@ Residuals are **observed minus predicted** LST. Red areas show where the model p
 │   ├── prepare_training_data.ipynb     # Check alignment and create valid-data masks
 │   └── train_models_modified.ipynb    # Final training, evaluation and residual maps
 ├── data/                              # Raw and processed datasets
-├── outputs/                           # Saved models, metrics, figures and presentation
-└── reference/                         # Background materials
+└── output/                           # Saved models, metrics, figures and presentation
 ```
 
 ## How to run
