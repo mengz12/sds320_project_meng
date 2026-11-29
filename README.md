@@ -58,7 +58,7 @@ On 1,327,104 common test pixels, U-Net achieved the lowest prediction error, fol
 | Neighborhood RF | 2.234 | 2.844 | 0.659 |
 | U-Net | 1.568 | 2.017 | 0.829 |
 
-![Residuals on the shared prediction area, 3 August 2020](output/Residual_Map/residual_maps_20200803.png)
+![Residuals on the shared prediction area, 3 August 2020](output/Residual_Map/residual_map_20200803.png)
 
 Residuals are **observed minus predicted** LST. Red areas show where the model predicts temperatures that are too low, while blue areas show where it predicts temperatures that are too high. Colors closer to white indicate smaller prediction errors.
 
