@@ -1,0 +1,39 @@
+# macOS and Python/Jupyter temporary files
+.DS_Store
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Local build files and virtual environments
+/.workflow_build/
+/.venv/
+/venv/
+
+# Raw and processed datasets
+/data/
+
+# Ignore generated outputs by default
+/outputs/*
+
+# Keep the final experiment's metrics, figures and configuration
+!/outputs/temporal_models/
+/outputs/temporal_models/*
+!/outputs/temporal_models/20261123_113558_955158/
+/outputs/temporal_models/20261123_113558_955158/*
+!/outputs/temporal_models/20261123_113558_955158/*metrics*.csv
+!/outputs/temporal_models/20261123_113558_955158/*.png
+!/outputs/temporal_models/20261123_113558_955158/config.json
+!/outputs/temporal_models/20261123_113558_955158/run_summary.json
+!/outputs/temporal_models/20261123_113558_955158/unet_normalization.json
+
+# Keep the residual map linked from README and its metric table
+!/outputs/temporal_models/20261123_113558_955158/full_raster_test_20200803/
+/outputs/temporal_models/20261123_113558_955158/full_raster_test_20200803/*
+!/outputs/temporal_models/20261123_113558_955158/full_raster_test_20200803/*.png
+!/outputs/temporal_models/20261123_113558_955158/full_raster_test_20200803/model_metrics.csv
+
+# Keep presentation files
+!/outputs/presentation/
+/outputs/presentation/*
+!/outputs/presentation/*.pptx
+!/outputs/presentation/*.pdf
