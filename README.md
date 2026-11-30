@@ -125,12 +125,6 @@ With the supplied Beijing boundary, skip `boundary_process.ipynb` and run the fo
 
 The supplied boundary alone is not sufficient to train the models; first generate the processed rasters and valid-data masks using steps 1–4. If these data are already available locally and their paths are configured correctly, run only `train_models_modified.ipynb`. Results are saved under `outputs/temporal_models/`.
 
-### 4. Optional: regenerate the Beijing boundary
-
-To repeat the boundary extraction, obtain the original GADM v4.1 China GeoPackage (`gadm41_CHN.gpkg`), which is not included in the repository. You may store it in a locally created `data/01 raw data/` folder.
-
-In `boundary_process.ipynb`, set `path` to that file and change the `output_path` assignment to point to `data/02 processed data/beijing_boundary.gpkg` under your local project folder. The notebook currently defaults to saving beside the input file, so this assignment must be updated to match the downstream notebooks. Ensure the output directory exists, then run the notebook before the main workflow. This step replaces the supplied boundary file.
-
 ## Next steps
 
 - Analyze prediction errors across land-cover classes to identify where spatial context is most useful.
