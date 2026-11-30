@@ -13,9 +13,11 @@ This project compares a pixel-based Random Forest, a neighborhood-enhanced Rando
 | Landsat 8 Collection 2 Level-2 (`landsat-c2-l2`) | June–August, 2013–2020. Six optical bands as predictors and surface temperature (`lwir11`) as the target. | Pixel QA, reflectance/temperature scaling, and average aggregation to 100 m, retaining cells with at least 80% jointly valid optical and temperature coverage. Deduplicate overlapping scenes from the same date and WRS path. |
 | Annual ESA CCI / Copernicus land cover (`esa-cci-lc`, `lccs_class`) | 2013–2020, matched to each observation year | Nearest-neighbor resampling from approximately 300 m to the 100 m grid, preserving class codes. |
 | Copernicus DEM GLO-30 (`cop-dem-glo-30`) | Static digital surface model providing surface elevation | Mosaic and average aggregation from approximately 30 m to 100 m. |
-| GADM v4.1 China administrative boundaries | Beijing study-area boundary | Extract Beijing from the provincial layer. |
+| GADM v4.1 China administrative boundaries | Beijing study-area boundary | Beijing was extracted from the provincial layer. The processed boundary is included at `data/02 processed data/beijing_boundary.gpkg`. |
 
 All datasets are aligned to a common 100 m grid in EPSG:32650 (UTM zone 50N). Common-valid masks retain pixels with valid Landsat observations, land cover and surface elevation.
+
+The repository includes the processed Beijing boundary, the notebooks, and a residual-map figure. The original GADM file, processed raster datasets, training masks, and trained models are not included. Use the supplied boundary to run the data-preparation workflow below; `boundary_process.ipynb` is only needed to regenerate the boundary from the original GADM data.
 
 ## Models and experimental design
 
@@ -66,18 +68,25 @@ Residuals are **observed minus predicted** LST. Red areas show where the model p
 
 ```text
 .
+├── .gitignore
 ├── README.md
 ├── environment.yml                    # Python environment and dependencies
+├── data/
+│   └── 02 processed data/
+│       └── beijing_boundary.gpkg       # Processed Beijing boundary supplied in the repository
 ├── notebook/
-│   ├── boundary_process.ipynb          # Extract the Beijing boundary
+│   ├── boundary_process.ipynb          # Optional: regenerate the Beijing boundary
 │   ├── data_process_landsat.ipynb      # Filter, align and deduplicate Landsat data
 │   ├── data_process_copernicus_landcover.ipynb  # Prepare annual land-cover maps
 │   ├── data_process_copernicus_dsm.ipynb        # Prepare surface elevation data
 │   ├── prepare_training_data.ipynb     # Check alignment and create valid-data masks
 │   └── train_models_modified.ipynb    # Final training, evaluation and residual maps
-├── data/                              # Raw and processed datasets
-└── output/                           # Saved models, metrics, figures and presentation
+└── output/
+    └── Residual_Map/
+        └── residual_map_20200803.png   # Residual-map figure shown above
 ```
+
+This tree shows the files currently included on GitHub. Additional data folders are created locally during preprocessing. Model training writes generated results to `outputs/temporal_models/`, which is separate from the `output/Residual_Map/` folder containing the supplied figure.
 
 ## How to run
 
@@ -98,24 +107,29 @@ Select **Python (sds320-geoai-lst)** as the notebook kernel.
 
 Before running, update these paths:
 
-- **`boundary_process.ipynb`**: set `path` to your local `gadm41_CHN.gpkg` file and `output_path` to `data/02 processed data/beijing_boundary.gpkg`.
-- **All five notebooks in steps 2–6 below**: set `ROOT` to your local project folder.
+- **All five notebooks in the main workflow below**: set `ROOT` to your local project folder.
+- **Boundary input**: use the supplied `data/02 processed data/beijing_boundary.gpkg`. The data-processing notebooks already refer to this location through `BOUNDARY`.
 - **`data_process_copernicus_dsm.ipynb`**: set `REFERENCE` to an existing `optical.tif` under `data/02 processed data/landsat_100m_deduplicated/`. Set `OUTPUT` to the same location as `DSM_PATH` in `prepare_training_data.ipynb`, creating the output folder if needed.
 
 Run the preprocessing notebooks again after changing the project location to regenerate inventories and metadata with the correct paths.
 
 ### 3. Run the notebooks
 
-Run the notebooks in this order, executing cells from top to bottom:
+With the supplied Beijing boundary, skip `boundary_process.ipynb` and run the following notebooks in order, executing cells from top to bottom:
 
-1. `boundary_process.ipynb`
-2. `data_process_landsat.ipynb`
-3. `data_process_copernicus_landcover.ipynb`
-4. `data_process_copernicus_dsm.ipynb`
-5. `prepare_training_data.ipynb`
-6. `train_models_modified.ipynb` — keep `RUN_UNET=True`.
+1. `data_process_landsat.ipynb`
+2. `data_process_copernicus_landcover.ipynb`
+3. `data_process_copernicus_dsm.ipynb`
+4. `prepare_training_data.ipynb`
+5. `train_models_modified.ipynb` — keep `RUN_UNET=True`.
 
-If processed data and valid-data masks are already available, run only `train_models_modified.ipynb`. Results are saved under `outputs/temporal_models/`.
+The supplied boundary alone is not sufficient to train the models; first generate the processed rasters and valid-data masks using steps 1–4. If these data are already available locally and their paths are configured correctly, run only `train_models_modified.ipynb`. Results are saved under `outputs/temporal_models/`.
+
+### 4. Optional: regenerate the Beijing boundary
+
+To repeat the boundary extraction, obtain the original GADM v4.1 China GeoPackage (`gadm41_CHN.gpkg`), which is not included in the repository. You may store it in a locally created `data/01 raw data/` folder.
+
+In `boundary_process.ipynb`, set `path` to that file and change the `output_path` assignment to point to `data/02 processed data/beijing_boundary.gpkg` under your local project folder. The notebook currently defaults to saving beside the input file, so this assignment must be updated to match the downstream notebooks. Ensure the output directory exists, then run the notebook before the main workflow. This step replaces the supplied boundary file.
 
 ## Next steps
 
