@@ -83,8 +83,10 @@ On 1,327,104 common test pixels, U-Net achieved the lowest prediction error, fol
 
 Residuals are **observed minus predicted** LST. Red areas show where the model predicts temperatures that are too low, while blue areas show where it predicts temperatures that are too high. Colors closer to white indicate smaller prediction errors. All three maps use the same valid pixels and a shared color scale.
 
+
 ## Conclusion
 
+This project demonstrates the value of spatial context for summer land surface temperature prediction in Beijing. Neighborhood RF reduced RMSE by **4.3%** compared with Pixel RF on the held-out 2020 samples, with lower MAE in five of the six land-cover groups and the largest proportional improvement in urban areas. On shared test patches, U-Net achieved **20.1% lower RMSE** than Pixel RF and the highest R², suggesting that learning spatial patterns provides additional predictive value. The 3 August 2020 case study further showed that U-Net produced smaller residuals overall, although spatially structured errors remained. Together, these results support incorporating neighborhood information and spatial learning into LST prediction, while highlighting the need to examine how performance varies with land cover, grid resolution and observation conditions.
 
 ## Folder structure
 
