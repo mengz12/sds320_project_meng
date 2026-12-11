@@ -50,7 +50,26 @@ Neighborhood RF outperformed Pixel RF, reducing RMSE by **4.3%** and increasing 
 
 U-Net achieved the lowest MAE and RMSE and the highest R², with **20.1% lower RMSE** than Pixel RF. All three models underestimated LST on this subset, with U-Net showing the smallest bias.
 
-### 3. Residual-map case study: 3 August 2020
+### 3. Pixel RF vs. Neighborhood RF by land-cover group
+
+The 40,000 held-out pixel-observations from eight dates in 2020 were grouped by the center pixel's land cover. Within each group, both RF models were evaluated on the same observations.
+
+| Land-cover group | n | Pixel RF MAE (°C) | Neighborhood RF MAE (°C) | Pixel RF RMSE (°C) | Neighborhood RF RMSE (°C) | MAE reduction (%) |
+|---|---:|---:|---:|---:|---:|---:|
+| Cropland | 5,898 | 3.655 | 3.427 | 4.845 | 4.599 | 6.2 |
+| Mosaic | 4,872 | 4.385 | 4.148 | 5.696 | 5.371 | 5.4 |
+| Forest | 19,108 | 4.173 | 3.998 | 5.441 | 5.253 | 4.2 |
+| Urban | 2,786 | 3.473 | 3.233 | 4.326 | 4.073 | 6.9 |
+| Water | 162 | 2.816 | 2.834 | 4.196 | 4.211 | −0.6 |
+| Other | 7,174 | 4.345 | 4.102 | 5.435 | 5.185 | 5.6 |
+
+Neighborhood RF reduced MAE in **five of the six land-cover groups**. Urban pixels showed the largest proportional improvement (**6.9%**), followed by cropland (**6.2%**), other (**5.6%**), mosaic (**5.4%**) and forest (**4.2%**). Water was the only group with slightly higher MAE (**0.6%**), based on just **162 observations**.
+
+![MAE reduction by land-cover group on the 2020 held-out samples](output/figures/landcover_groups_compare.png)
+
+MAE reduction is calculated relative to Pixel RF; positive values indicate improvement by Neighborhood RF. Here, n counts pixel-observations rather than unique locations. Group sizes and date coverage differ, so the results describe prediction errors and do not establish causal effects of land cover.
+
+### 4. Residual-map case study: 3 August 2020
 
 On 1,327,104 common test pixels, U-Net achieved the lowest prediction error, followed by Neighborhood RF and Pixel RF.
 
@@ -60,9 +79,12 @@ On 1,327,104 common test pixels, U-Net achieved the lowest prediction error, fol
 | Neighborhood RF | 2.234 | 2.844 | 0.659 |
 | U-Net | 1.568 | 2.017 | 0.829 |
 
-![Residuals on the shared prediction area, 3 August 2020](output/Residual_Map/residual_map_20200803.png)
+![Residuals on the shared prediction area, 3 August 2020](output/figures/residual_map.png)
 
-Residuals are **observed minus predicted** LST. Red areas show where the model predicts temperatures that are too low, while blue areas show where it predicts temperatures that are too high. Colors closer to white indicate smaller prediction errors.
+Residuals are **observed minus predicted** LST. Red areas show where the model predicts temperatures that are too low, while blue areas show where it predicts temperatures that are too high. Colors closer to white indicate smaller prediction errors. All three maps use the same valid pixels and a shared color scale.
+
+## Conclusion
+
 
 ## Folder structure
 
@@ -82,7 +104,7 @@ Residuals are **observed minus predicted** LST. Red areas show where the model p
 │   ├── prepare_training_data.ipynb     # Check alignment and create valid-data masks
 │   └── train_models_modified.ipynb    # Final training, evaluation and residual maps
 └── output/
-    └── Residual_Map/
+    └── figures/
         └── residual_map_20200803.png   # Residual-map figure shown above
 ```
 
