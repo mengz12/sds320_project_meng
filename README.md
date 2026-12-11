@@ -65,7 +65,7 @@ The 40,000 held-out pixel-observations from eight dates in 2020 were grouped by 
 
 Neighborhood RF reduced MAE in **five of the six land-cover groups**. Urban pixels showed the largest proportional improvement (**6.9%**), followed by cropland (**6.2%**), other (**5.6%**), mosaic (**5.4%**) and forest (**4.2%**). Water was the only group with slightly higher MAE (**0.6%**), based on just **162 observations**.
 
-![MAE reduction by land-cover group on the 2020 held-out samples](output/figures/landcover_groups_compare.png)
+![MAE reduction by land-cover group on the 2020 held-out samples](outputs/figures/landcover_groups_compare.png)
 
 MAE reduction is calculated relative to Pixel RF; positive values indicate improvement by Neighborhood RF. Here, n counts pixel-observations rather than unique locations. Group sizes and date coverage differ, so the results describe prediction errors and do not establish causal effects of land cover.
 
@@ -79,7 +79,7 @@ On 1,327,104 common test pixels, U-Net achieved the lowest prediction error, fol
 | Neighborhood RF | 2.234 | 2.844 | 0.659 |
 | U-Net | 1.568 | 2.017 | 0.829 |
 
-![Residuals on the shared prediction area, 3 August 2020](output/figures/residual_map.png)
+![Residuals on the shared prediction area, 3 August 2020](outputs/figures/residual_map.png)
 
 Residuals are **observed minus predicted** LST. Red areas show where the model predicts temperatures that are too low, while blue areas show where it predicts temperatures that are too high. Colors closer to white indicate smaller prediction errors. All three maps use the same valid pixels and a shared color scale.
 
@@ -102,10 +102,12 @@ Residuals are **observed minus predicted** LST. Red areas show where the model p
 │   ├── data_process_copernicus_landcover.ipynb  # Prepare annual land-cover maps
 │   ├── data_process_copernicus_dsm.ipynb        # Prepare surface elevation data
 │   ├── prepare_training_data.ipynb     # Check alignment and create valid-data masks
-│   └── train_models_modified.ipynb    # Final training, evaluation and residual maps
-└── output/
-    └── figures/
-        └── residual_map_20200803.png   # Residual-map figure shown above
+│   ├── train_models_modified.ipynb    # Final training and evaluation
+│   └── landcover_and_residual_map.ipynb    # RF Models comparison and residual map
+└── outputs/
+    ├── figures/
+        ├── landcover_groups_compare.png
+        └── residual_map.png
 ```
 
 This tree shows the files currently included on GitHub. Additional data folders are created locally during preprocessing. Model training writes generated results to `outputs/temporal_models/`, which is separate from the `output/Residual_Map/` folder containing the supplied figure.
@@ -144,11 +146,12 @@ With the supplied Beijing boundary, skip `boundary_process.ipynb` and run the fo
 3. `data_process_copernicus_dsm.ipynb`
 4. `prepare_training_data.ipynb`
 5. `train_models_modified.ipynb` — keep `RUN_UNET=True`.
+6. `notebook/landcover_and_residual_map.ipynb`
 
-The supplied boundary alone is not sufficient to train the models; first generate the processed rasters and valid-data masks using steps 1–4. If these data are already available locally and their paths are configured correctly, run only `train_models_modified.ipynb`. Results are saved under `outputs/temporal_models/`.
+Steps 1–4 generate the processed rasters and valid-data masks. If these data already exist locally and their recorded paths are correct, start with step 5. If a completed training run and its prediction exports are already available, run only step 6.
 
 ## Next steps
 
-- Analyze prediction errors across land-cover classes to identify where spatial context is most useful.
-- Explore sampling strategies that better represent weather conditions where valid observations are available.
+- Test how different spatial grid resolutions affect model performance.
+- Investigate the spatial patterns of overestimation and underestimation in the residual maps, and explain why these patterns differ between the RF models and U-Net.
 - Investigate how green-space composition and layout relate to LST, as a basis for future planning scenarios.
